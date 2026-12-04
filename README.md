@@ -12,7 +12,7 @@ Vision-Language Models (VLMs) exhibit remarkable zero-shot generalization, yet t
 
 ![Figure 1. Targeted Manifold Scattering uses a Fisher-masked image encoder, same-class retention, and hard-mined cross-class confusion.](OVDU/assets/tms-methodology.png)
 
-*Figure 1 from the paper. Overview of Targeted Manifold Scattering.*
+*Overview of Targeted Manifold Scattering.*
 
 ## Install
 
