@@ -10,13 +10,13 @@ Vision-Language Models (VLMs) exhibit remarkable zero-shot generalization, yet t
 
 ## Methodology
 
-![Figure 1. Targeted Manifold Scattering uses a Fisher-masked image encoder, same-class retention, and hard-mined cross-class confusion.](assets/tms-methodology.png)
+![Figure 1. Targeted Manifold Scattering uses a Fisher-masked image encoder, same-class retention, and hard-mined cross-class confusion.](OVDU/assets/tms-methodology.png)
 
 *Figure 1 from the paper. Overview of Targeted Manifold Scattering.*
 
 ## Install
 
-Use Python 3.10 or later and run `python -m pip install -r requirements.txt` to get all the required dependencies.
+Use Python 3.10 or later and run `python -m pip install -r OVDU/requirements.txt` to get all the required dependencies.
 
 ## Run a dataset sweep
 
@@ -24,13 +24,13 @@ Each launcher trains a separate model for every forget domain and class fraction
 
 | Dataset | Data setup | Command |
 | --- | --- | --- |
-| Mini-DomainNet | Put the `clipart/`, `painting/`, `real/`, and `sketch/` image trees under the dataset root. The split manifests are bundled. | `bash run_domainnet.sh /path/to/domainnet runs/domainnet` |
-| PACS | The loader downloads `flwrlabs/pacs` from Hugging Face and makes a stratified train/test split by class and domain. | `bash run_pacs.sh runs/pacs` |
-| OfficeHome | Use the OfficeHomeDG layout `ROOT/DOMAIN/{train,val}/CLASS/IMAGE`, with domains `art`, `clipart`, `product`, and `real_world`. | `bash run_officehome.sh /path/to/office_home_dg runs/officehome` |
+| Mini-DomainNet | Put the `clipart/`, `painting/`, `real/`, and `sketch/` image trees under the dataset root. The split manifests are bundled. | `bash OVDU/scripts/run_domainnet.sh /path/to/domainnet OVDU/runs/domainnet` |
+| PACS | The loader downloads `flwrlabs/pacs` from Hugging Face and makes a stratified train/test split by class and domain. | `bash OVDU/scripts/run_pacs.sh OVDU/runs/pacs` |
+| OfficeHome | Use the OfficeHomeDG layout `ROOT/DOMAIN/{train,val}/CLASS/IMAGE`, with domains `art`, `clipart`, `product`, and `real_world`. | `bash OVDU/scripts/run_officehome.sh /path/to/office_home_dg OVDU/runs/officehome` |
 
-The dataset adapters in `domainnet.py`, `pacs.py`, and `officehome.py` provide the domain splits, class names, and dataset constructor. They share the support sampler and batching code in `data_loading.py`. All three use the selected backbone's OpenCLIP image transform.
+The dataset adapters in [`domainnet.py`](OVDU/dataloaders/domainnet.py), [`pacs.py`](OVDU/dataloaders/pacs.py), and [`officehome.py`](OVDU/dataloaders/officehome.py) provide the domain splits, class names, and dataset constructor. They share the support sampler and batching code in [`data_loading.py`](OVDU/dataloaders/data_loading.py). All three use the selected backbone's OpenCLIP image transform.
 
-See [the open-vocabulary split](open_vocab_splits.example.yaml) for the Mini-DomainNet and OfficeHome class lists.
+See [the open-vocabulary split](OVDU/dataloaders/open_vocab_splits.example.yaml) for the Mini-DomainNet and OfficeHome class lists.
 
 ## Fisher threshold
 
@@ -41,18 +41,18 @@ CLIP pretraining is largely based on natural imagery, so forgetting the Real dom
 The launchers default to `ViT-B-16-quickgelu`. Pass `--model ViT-L-14-quickgelu` or `--model MobileCLIP2-B` to any launcher. The ViT models use OpenAI weights, and MobileCLIP2-B uses the `dfndr2b` weights.
 
 ```bash
-bash run_domainnet.sh /path/to/domainnet runs/domainnet-vit-l --model ViT-L-14-quickgelu
-bash run_officehome.sh /path/to/office_home_dg runs/officehome-mobile --model MobileCLIP2-B
+bash OVDU/scripts/run_domainnet.sh /path/to/domainnet OVDU/runs/domainnet-vit-l --model ViT-L-14-quickgelu
+bash OVDU/scripts/run_officehome.sh /path/to/office_home_dg OVDU/runs/officehome-mobile --model MobileCLIP2-B
 ```
 
 ## Run one configuration
 
 ```bash
-python preference_unlearning.py --dataset officehome --forget-domain clipart \
-    --class-fraction 0.5 --output-dir runs/officehome-clipart
+python OVDU/preference_unlearning.py --dataset officehome --forget-domain clipart \
+    --class-fraction 0.5 --output-dir OVDU/runs/officehome-clipart
 ```
 
-A TMS run writes `metrics.json` and `tms_unlearned.pt` under `OUTPUT_DIR/DOMAIN/tms_nSHOTS_cfFRACTION/`. Its epoch logs report `L_tms`. The `--ce-only` ablation uses the `ce_only` prefix for its directories and artifacts. Use a separate output directory for each dataset and backbone. To evaluate an existing model, pass `--checkpoint PATH` along with the dataset, backbone, forget domain, and class fraction used to train it. Run `python preference_unlearning.py --help` for all options.
+A TMS run writes `metrics.json` and `tms_unlearned.pt` under `OUTPUT_DIR/DOMAIN/tms_nSHOTS_cfFRACTION/`. Its epoch logs report `L_tms`. The `--ce-only` ablation uses the `ce_only` prefix for its directories and artifacts. Use a separate output directory for each dataset and backbone. To evaluate an existing model, pass `--checkpoint PATH` along with the dataset, backbone, forget domain, and class fraction used to train it. Run `python OVDU/preference_unlearning.py --help` for all options.
 
 ## Citation
 

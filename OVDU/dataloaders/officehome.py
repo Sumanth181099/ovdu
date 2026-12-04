@@ -3,7 +3,7 @@ from functools import partial
 
 from torchvision.datasets import ImageFolder
 
-from data_loading import ImagePathDataset
+from .data_loading import ImagePathDataset
 
 DOMAINS = ("art", "clipart", "product", "real_world")
 

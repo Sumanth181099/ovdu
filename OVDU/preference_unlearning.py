@@ -7,12 +7,10 @@ import open_clip
 import torch
 import torch.nn.functional as F
 
-import domainnet
-import officehome
-import pacs
-from data_loading import build_support, make_loader
+from dataloaders import domainnet, officehome, pacs
+from dataloaders.data_loading import build_support, make_loader
 from evaluation import _config_metrics, predict
-from tms import train
+from TMS.tms import train
 
 DATASETS = {"domainnet": domainnet, "pacs": pacs, "officehome": officehome}
 DEFAULT_MODEL = "ViT-B-16-quickgelu"

@@ -2,7 +2,7 @@
 from functools import partial
 from pathlib import Path
 
-from data_loading import ImagePathDataset
+from .data_loading import ImagePathDataset
 
 DOMAINS = ("clipart", "painting", "real", "sketch")
 
