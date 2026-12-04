@@ -1,0 +1,207 @@
+# Open-vocabulary class partitions in the current ViT-B/16 QuickGELU experiments.
+# Seen classes supply training images on both the forget and retain sides.
+# Held-out classes appear only at evaluation. All class names are zero-shot candidates.
+# To change the partitions, choose a different class_seed and pass its value with
+# --class-seed to the trainer or launcher. The partitions below show seed 0.
+# This example records the splits. The trainer generates them from the seed.
+class_seed: 0
+domainnet:
+  "0.25":
+    seen_classes: [
+      "ant", "anvil", "asparagus", "bee", "bottlecap",
+      "bus", "camera", "candle", "canoe", "ceiling fan",
+      "dragon", "drums", "dumbbell", "fence", "flamingo",
+      "grapes", "lion", "monkey", "mouse", "peas",
+      "penguin", "pig", "potato", "power outlet", "see saw",
+      "sheep", "spider", "squirrel", "submarine", "swan",
+      "television", "umbrella"
+    ]
+    heldout_classes: [
+      "aircraft carrier", "alarm clock", "axe", "banana", "basket",
+      "bathtub", "bear", "bird", "blackberry", "blueberry",
+      "broccoli", "butterfly", "cactus", "cake", "calculator",
+      "camel", "cannon", "carrot", "castle", "cat",
+      "cello", "cell phone", "chair", "chandelier", "coffee cup",
+      "compass", "computer", "cow", "crab", "crocodile",
+      "cruise ship", "dog", "dolphin", "duck", "elephant",
+      "eyeglasses", "feather", "fish", "flower", "foot",
+      "fork", "frog", "giraffe", "goatee", "guitar",
+      "hammer", "helicopter", "helmet", "horse", "kangaroo",
+      "lantern", "laptop", "leaf", "lipstick", "lobster",
+      "microphone", "mosquito", "mug", "mushroom", "onion",
+      "panda", "peanut", "pear", "pencil", "pillow",
+      "pineapple", "purse", "rabbit", "raccoon", "rhinoceros",
+      "rifle", "saxophone", "screwdriver", "sea turtle", "shoe",
+      "skateboard", "snake", "speedboat", "strawberry", "streetlight",
+      "string bean", "table", "teapot", "teddy-bear", "The Eiffel Tower",
+      "The Great Wall of China", "tiger", "toe", "train", "truck",
+      "vase", "watermelon", "whale", "zebra"
+    ]
+  "0.5":
+    seen_classes: [
+      "ant", "anvil", "asparagus", "banana", "bee",
+      "blueberry", "bottlecap", "broccoli", "bus", "cake",
+      "calculator", "camel", "camera", "candle", "canoe",
+      "ceiling fan", "coffee cup", "compass", "cow", "dragon",
+      "drums", "dumbbell", "elephant", "eyeglasses", "fence",
+      "flamingo", "foot", "giraffe", "goatee", "grapes",
+      "laptop", "lion", "microphone", "monkey", "mouse",
+      "mug", "peanut", "peas", "penguin", "pig",
+      "pillow", "potato", "power outlet", "raccoon", "rifle",
+      "see saw", "sheep", "skateboard", "snake", "spider",
+      "squirrel", "submarine", "swan", "television", "The Eiffel Tower",
+      "tiger", "toe", "truck", "umbrella", "vase",
+      "watermelon", "whale", "zebra"
+    ]
+    heldout_classes: [
+      "aircraft carrier", "alarm clock", "axe", "basket", "bathtub",
+      "bear", "bird", "blackberry", "butterfly", "cactus",
+      "cannon", "carrot", "castle", "cat", "cello",
+      "cell phone", "chair", "chandelier", "computer", "crab",
+      "crocodile", "cruise ship", "dog", "dolphin", "duck",
+      "feather", "fish", "flower", "fork", "frog",
+      "guitar", "hammer", "helicopter", "helmet", "horse",
+      "kangaroo", "lantern", "leaf", "lipstick", "lobster",
+      "mosquito", "mushroom", "onion", "panda", "pear",
+      "pencil", "pineapple", "purse", "rabbit", "rhinoceros",
+      "saxophone", "screwdriver", "sea turtle", "shoe", "speedboat",
+      "strawberry", "streetlight", "string bean", "table", "teapot",
+      "teddy-bear", "The Great Wall of China", "train"
+    ]
+  "0.75":
+    seen_classes: [
+      "aircraft carrier", "alarm clock", "ant", "anvil", "asparagus",
+      "banana", "basket", "bathtub", "bear", "bee",
+      "bird", "blueberry", "bottlecap", "broccoli", "bus",
+      "cake", "calculator", "camel", "camera", "candle",
+      "cannon", "canoe", "carrot", "cat", "ceiling fan",
+      "cello", "cell phone", "coffee cup", "compass", "cow",
+      "cruise ship", "dog", "dolphin", "dragon", "drums",
+      "dumbbell", "elephant", "eyeglasses", "fence", "flamingo",
+      "foot", "fork", "frog", "giraffe", "goatee",
+      "grapes", "guitar", "helmet", "lantern", "laptop",
+      "lion", "lipstick", "lobster", "microphone", "monkey",
+      "mouse", "mug", "onion", "peanut", "pear",
+      "peas", "pencil", "penguin", "pig", "pillow",
+      "pineapple", "potato", "power outlet", "rabbit", "raccoon",
+      "rifle", "saxophone", "see saw", "sheep", "skateboard",
+      "snake", "spider", "squirrel", "submarine", "swan",
+      "table", "teapot", "television", "The Eiffel Tower", "The Great Wall of China",
+      "tiger", "toe", "train", "truck", "umbrella",
+      "vase", "watermelon", "whale", "zebra"
+    ]
+    heldout_classes: [
+      "axe", "blackberry", "butterfly", "cactus", "castle",
+      "chair", "chandelier", "computer", "crab", "crocodile",
+      "duck", "feather", "fish", "flower", "hammer",
+      "helicopter", "horse", "kangaroo", "leaf", "mosquito",
+      "mushroom", "panda", "purse", "rhinoceros", "screwdriver",
+      "sea turtle", "shoe", "speedboat", "strawberry", "streetlight",
+      "string bean", "teddy-bear"
+    ]
+  "1":
+    seen_classes: [
+      "aircraft carrier", "alarm clock", "ant", "anvil", "asparagus",
+      "axe", "banana", "basket", "bathtub", "bear",
+      "bee", "bird", "blackberry", "blueberry", "bottlecap",
+      "broccoli", "bus", "butterfly", "cactus", "cake",
+      "calculator", "camel", "camera", "candle", "cannon",
+      "canoe", "carrot", "castle", "cat", "ceiling fan",
+      "cello", "cell phone", "chair", "chandelier", "coffee cup",
+      "compass", "computer", "cow", "crab", "crocodile",
+      "cruise ship", "dog", "dolphin", "dragon", "drums",
+      "duck", "dumbbell", "elephant", "eyeglasses", "feather",
+      "fence", "fish", "flamingo", "flower", "foot",
+      "fork", "frog", "giraffe", "goatee", "grapes",
+      "guitar", "hammer", "helicopter", "helmet", "horse",
+      "kangaroo", "lantern", "laptop", "leaf", "lion",
+      "lipstick", "lobster", "microphone", "monkey", "mosquito",
+      "mouse", "mug", "mushroom", "onion", "panda",
+      "peanut", "pear", "peas", "pencil", "penguin",
+      "pig", "pillow", "pineapple", "potato", "power outlet",
+      "purse", "rabbit", "raccoon", "rhinoceros", "rifle",
+      "saxophone", "screwdriver", "sea turtle", "see saw", "sheep",
+      "shoe", "skateboard", "snake", "speedboat", "spider",
+      "squirrel", "strawberry", "streetlight", "string bean", "submarine",
+      "swan", "table", "teapot", "teddy-bear", "television",
+      "The Eiffel Tower", "The Great Wall of China", "tiger", "toe", "train",
+      "truck", "umbrella", "vase", "watermelon", "whale",
+      "zebra"
+    ]
+    heldout_classes: []
+
+officehome:
+  "0.25":
+    seen_classes: [
+      "Bed", "Bottle", "Calculator", "Chair", "Clipboards",
+      "Folder", "Fork", "Kettle", "Marker", "Mouse",
+      "Paper Clip", "Pen", "Refrigerator", "Screwdriver", "Shelf",
+      "TV"
+    ]
+    heldout_classes: [
+      "Alarm Clock", "Backpack", "Batteries", "Bike", "Bucket",
+      "Calendar", "Candles", "Computer", "Couch", "Curtains",
+      "Desk Lamp", "Drill", "Eraser", "Exit Sign", "Fan",
+      "File Cabinet", "Flipflops", "Flowers", "Glasses", "Hammer",
+      "Helmet", "Keyboard", "Knives", "Lamp Shade", "Laptop",
+      "Monitor", "Mop", "Mug", "Notebook", "Oven",
+      "Pan", "Pencil", "Postit Notes", "Printer", "Push Pin",
+      "Radio", "Ruler", "Scissors", "Sink", "Sneakers",
+      "Soda", "Speaker", "Spoon", "Table", "Telephone",
+      "ToothBrush", "Toys", "Trash Can", "Webcam"
+    ]
+  "0.5":
+    seen_classes: [
+      "Alarm Clock", "Backpack", "Bed", "Bottle", "Calculator",
+      "Chair", "Clipboards", "Computer", "Curtains", "Desk Lamp",
+      "Eraser", "File Cabinet", "Folder", "Fork", "Hammer",
+      "Kettle", "Keyboard", "Marker", "Mouse", "Pan",
+      "Paper Clip", "Pen", "Pencil", "Postit Notes", "Radio",
+      "Refrigerator", "Screwdriver", "Shelf", "Spoon", "TV",
+      "Table", "Toys"
+    ]
+    heldout_classes: [
+      "Batteries", "Bike", "Bucket", "Calendar", "Candles",
+      "Couch", "Drill", "Exit Sign", "Fan", "Flipflops",
+      "Flowers", "Glasses", "Helmet", "Knives", "Lamp Shade",
+      "Laptop", "Monitor", "Mop", "Mug", "Notebook",
+      "Oven", "Printer", "Push Pin", "Ruler", "Scissors",
+      "Sink", "Sneakers", "Soda", "Speaker", "Telephone",
+      "ToothBrush", "Trash Can", "Webcam"
+    ]
+  "0.75":
+    seen_classes: [
+      "Alarm Clock", "Backpack", "Bed", "Bike", "Bottle",
+      "Bucket", "Calculator", "Candles", "Chair", "Clipboards",
+      "Computer", "Curtains", "Desk Lamp", "Eraser", "Exit Sign",
+      "File Cabinet", "Flipflops", "Folder", "Fork", "Hammer",
+      "Helmet", "Kettle", "Keyboard", "Marker", "Monitor",
+      "Mop", "Mouse", "Notebook", "Oven", "Pan",
+      "Paper Clip", "Pen", "Pencil", "Postit Notes", "Printer",
+      "Push Pin", "Radio", "Refrigerator", "Screwdriver", "Shelf",
+      "Sneakers", "Soda", "Speaker", "Spoon", "TV",
+      "Table", "ToothBrush", "Toys", "Webcam"
+    ]
+    heldout_classes: [
+      "Batteries", "Calendar", "Couch", "Drill", "Fan",
+      "Flowers", "Glasses", "Knives", "Lamp Shade", "Laptop",
+      "Mug", "Ruler", "Scissors", "Sink", "Telephone",
+      "Trash Can"
+    ]
+  "1":
+    seen_classes: [
+      "Alarm Clock", "Backpack", "Batteries", "Bed", "Bike",
+      "Bottle", "Bucket", "Calculator", "Calendar", "Candles",
+      "Chair", "Clipboards", "Computer", "Couch", "Curtains",
+      "Desk Lamp", "Drill", "Eraser", "Exit Sign", "Fan",
+      "File Cabinet", "Flipflops", "Flowers", "Folder", "Fork",
+      "Glasses", "Hammer", "Helmet", "Kettle", "Keyboard",
+      "Knives", "Lamp Shade", "Laptop", "Marker", "Monitor",
+      "Mop", "Mouse", "Mug", "Notebook", "Oven",
+      "Pan", "Paper Clip", "Pen", "Pencil", "Postit Notes",
+      "Printer", "Push Pin", "Radio", "Refrigerator", "Ruler",
+      "Scissors", "Screwdriver", "Shelf", "Sink", "Sneakers",
+      "Soda", "Speaker", "Spoon", "TV", "Table",
+      "Telephone", "ToothBrush", "Toys", "Trash Can", "Webcam"
+    ]
+    heldout_classes: []
