@@ -1,4 +1,4 @@
-# OVDU
+# Open Vocabulary Domain Unlearning
 
 Train and evaluate Targeted Manifold Scattering (TMS) with one forget domain per run. The same trainer supports Mini-DomainNet, PACS, and OfficeHome.
 
